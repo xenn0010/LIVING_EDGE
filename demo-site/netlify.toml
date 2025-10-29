@@ -1,0 +1,6 @@
+[[edge_functions]]
+  function = "hello"
+  path = "/hello"
+
+[build]
+  publish = "."

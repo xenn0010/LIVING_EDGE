@@ -1,0 +1,47 @@
+{
+  "name": "living-edge",
+  "version": "1.1.0",
+  "description": "Autonomous Netlify edge function monitoring CLI with multi-region testing and ASCII art visualization",
+  "main": "src/index.js",
+  "bin": {
+    "living-edge": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js",
+    "cli": "node src/cli.js",
+    "setup": "node setup.js",
+    "login": "node src/cli.js login",
+    "monitor": "node src/cli.js monitor",
+    "status": "node src/cli.js status",
+    "stop": "node src/cli.js stop"
+  },
+  "keywords": [
+    "netlify",
+    "edge-functions",
+    "monitoring",
+    "cli",
+    "workos",
+    "raindrop"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.5.0",
+    "@workos-inc/node": "^7.72.0",
+    "axios": "^1.6.2",
+    "blessed": "^0.1.81",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "dotenv": "^16.3.1",
+    "inquirer": "^12.10.0",
+    "jimp": "^0.22.10",
+    "open": "^8.4.2",
+    "openai": "^6.7.0",
+    "ora": "^5.4.1"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

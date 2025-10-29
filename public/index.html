@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Living Edge - Autonomous Edge Function Monitoring</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature p {
+            opacity: 0.9;
+        }
+
+        .cta {
+            margin: 3rem 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .install-section {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .install-section h2 {
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        pre {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        code {
+            color: #4ade80;
+        }
+
+        .demo-video {
+            margin: 3rem 0;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .ascii-art {
+            font-family: monospace;
+            font-size: 0.5rem;
+            line-height: 1;
+            white-space: pre;
+            display: inline-block;
+            text-align: left;
+            margin: 2rem 0;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        footer {
+            margin-top: 4rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .tagline { font-size: 1.2rem; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🌍</div>
+        <h1>LIVING EDGE</h1>
+        <p class="tagline">Autonomous Multi-Region Edge Function Monitoring</p>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Insights</h3>
+                <p>Intelligent performance analysis with OpenAI integration</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌐</div>
+                <h3>Multi-Region Testing</h3>
+                <p>Monitor from 6 global locations simultaneously</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h3>Smart Baselines</h3>
+                <p>Automatic learning of normal performance patterns</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔐</div>
+                <h3>Enterprise Auth</h3>
+                <p>Secure authentication with WorkOS SSO</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <h3>Real-Time Dashboard</h3>
+                <p>Beautiful terminal UI with live updates</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🚨</div>
+                <h3>Anomaly Detection</h3>
+                <p>Automatic alerts for performance deviations</p>
+            </div>
+        </div>
+
+        <div class="cta">
+            <a href="#install" class="btn">Get Started →</a>
+        </div>
+
+        <div class="install-section" id="install">
+            <h2>📦 Installation</h2>
+            <pre><code>npm install -g living-edge</code></pre>
+
+            <h2>🚀 Quick Start</h2>
+            <pre><code># Launch interactive menu
+living-edge
+
+# Or use CLI commands directly
+living-edge login
+living-edge monitor --site yoursite.netlify.app --ai</code></pre>
+
+            <h2>✨ Features</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li>✅ Interactive menu with rotating globe animation</li>
+                <li>✅ Preset monitoring configurations (Quick, Standard, Intensive, Long-term)</li>
+                <li>✅ AI-powered performance insights with OpenAI</li>
+                <li>✅ Multi-region testing (US, EU, Asia-Pacific)</li>
+                <li>✅ Autonomous baseline learning with Raindrop SmartMemory</li>
+                <li>✅ Real-time terminal dashboard with Blessed.js</li>
+                <li>✅ Background daemon mode</li>
+                <li>✅ Historical metrics querying with SmartSQL</li>
+            </ul>
+
+            <h2>🔧 Configuration</h2>
+            <pre><code># Create .env file
+WORKOS_API_KEY=your_key
+WORKOS_CLIENT_ID=your_client_id
+NETLIFY_TOKEN=your_token
+OPENAI_API_KEY=your_openai_key  # Optional for AI insights</code></pre>
+
+            <h2>📖 Documentation</h2>
+            <p>Visit the <a href="https://github.com/yourusername/living-edge" style="color: #4ade80;">GitHub Repository</a> for full documentation.</p>
+        </div>
+
+        <div class="demo-video">
+            <h2>🎬 See It In Action</h2>
+            <div class="ascii-art">
+╔═══════════════════════════════════════════════════════════════╗
+║   ██╗     ██╗██╗   ██╗██╗███╗   ██╗ ██████╗                 ║
+║   ██║     ██║██║   ██║██║████╗  ██║██╔════╝                 ║
+║   ██║     ██║██║   ██║██║██╔██╗ ██║██║  ███╗                ║
+║   ██║     ██║╚██╗ ██╔╝██║██║╚██╗██║██║   ██║                ║
+║   ███████╗██║ ╚████╔╝ ██║██║ ╚████║╚██████╔╝                ║
+║   ╚══════╝╚═╝  ╚═══╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                 ║
+║                                                               ║
+║   🌍 Autonomous Multi-Region Edge Function Monitor 🌍         ║
+╚═══════════════════════════════════════════════════════════════╝
+            </div>
+            <p>Beautiful rotating globe animation and interactive menu on startup!</p>
+        </div>
+
+        <footer>
+            <p>Built with ❤️ for the Netlify + WorkOS + Raindrop Hackathon</p>
+            <p>MIT License • 2025</p>
+        </footer>
+    </div>
+</body>
+</html>

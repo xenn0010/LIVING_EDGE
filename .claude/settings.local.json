@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(test:*)",
+      "Bash(powershell.exe -Command \"& ''C:\\Users\\Xenn\\AppData\\Roaming\\npm\\raindrop.cmd'' --version\")",
+      "Bash(powershell.exe -Command \"$env:PATH -split '';'' | Select-String ''npm''\")",
+      "Bash(powershell.exe -Command \"[System.Environment]::GetEnvironmentVariable(''''PATH'''', ''''User'''')\")",
+      "Bash(powershell.exe -Command \"Test-Path ''C:\\Users\\Xenn\\AppData\\Roaming\\npm\\raindrop.cmd''\")",
+      "Bash(powershell.exe -Command \"Get-Command raindrop -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source\")",
+      "Bash(powershell.exe -Command \"[System.Environment]::SetEnvironmentVariable(''PATH'', [System.Environment]::GetEnvironmentVariable(''PATH'', ''User'') + '';C:\\Users\\Xenn\\AppData\\Roaming\\npm'', ''User'')\")",
+      "Bash(powershell.exe -NoProfile -Command \"raindrop --version\")",
+      "Read(//c/Users/Xenn/AppData/Roaming/npm/**)",
+      "Bash(node:*)",
+      "Bash(npm install:*)",
+      "Bash(npm link:*)",
+      "Bash(living-edge --version:*)",
+      "Bash(powershell.exe:*)",
+      "Bash(npm config get:*)",
+      "Bash(npm unlink:*)",
+      "Bash(timeout 8 node:*)",
+      "Read(//c/**)",
+      "Bash(netlify deploy:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

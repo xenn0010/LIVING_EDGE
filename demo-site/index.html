@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Living Edge Demo Site</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        h1 { text-align: center; }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌍 Living Edge Demo Site</h1>
+
+    <div class="card">
+        <h2>Test Edge Function</h2>
+        <p>This site has a simple edge function that you can monitor with Living Edge CLI.</p>
+        <button onclick="testEdgeFunction()">Test Edge Function</button>
+        <div id="result"></div>
+    </div>
+
+    <div class="card">
+        <h2>About This Demo</h2>
+        <p>This site demonstrates:</p>
+        <ul>
+            <li>✅ Netlify Edge Functions</li>
+            <li>✅ Multi-region testing</li>
+            <li>✅ Performance monitoring</li>
+        </ul>
+    </div>
+
+    <script>
+        async function testEdgeFunction() {
+            const result = document.getElementById('result');
+            result.innerHTML = 'Loading...';
+
+            try {
+                const response = await fetch('/.netlify/functions/hello');
+                const data = await response.json();
+                result.innerHTML = `
+                    <strong>Success!</strong><br>
+                    Message: ${data.message}<br>
+                    Timestamp: ${data.timestamp}
+                `;
+            } catch (error) {
+                result.innerHTML = `<strong>Error:</strong> ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
